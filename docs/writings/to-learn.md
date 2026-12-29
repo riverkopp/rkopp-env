@@ -471,5 +471,36 @@
 - See Data Structures and Algorithms above; prioritize before applying
 - Go concurrency internals for systems interviews: scheduler, channels vs mutexes, memory model (see Languages above)
 
+### Gaps - Arango Golang/Kubernetes Engineer
+
+#### Kubernetes Storage for Stateful Systems
+- PersistentVolumes, PersistentVolumeClaims, StorageClasses, and volumeClaimTemplates in StatefulSets: binding modes, reclaim policies, and what happens to data on pod rescheduling
+- Local storage: local PVs, node affinity, and how an operator handles node loss when data lives on the node
+- Online volume resizing (allowVolumeExpansion) and how an operator drives it safely across a cluster
+- CSI drivers and VolumeSnapshots / VolumeSnapshotClasses for backup and restore
+- Storage performance tuning: IOPS and throughput classes, filesystem choice, and measuring disk latency under database load
+
+#### ArangoDB and kube-arangodb
+- ArangoDB cluster architecture: Agents (Raft-based Agency), Coordinators, DB-Servers, and how shards, leaders, and followers are placed
+- Synchronous replication, automatic failover, and DC2DC replication between clusters
+- Hot backup: how ArangoBackup works, consistency guarantees, and upload/download to object storage
+- Read the kube-arangodb operator source: ArangoDeployment, ArangoBackup, ArangoLocalStorage, ArangoDeploymentReplication CRDs and their reconcile flow
+- Rolling upgrades of a stateful database: version compatibility, member replacement, and draining shards before removing a server
+
+#### Database Lifecycle Beyond Kafka
+- Kafka work covers partition reassignment and broker replication, but not a database's own replication and failover; study leader-follower failover, quorum writes, and recovery after split brain
+- Backup and restore as a product feature: scheduling, retention, point-in-time restore, and testing restores
+- Raft in depth (see Distributed Systems Theory above), since the ArangoDB Agency runs on it
+
+#### AWS and GovCloud (see also BeyondTrust, Staff Go Engineer, and limitless AWS gaps)
+- EKS storage: EBS CSI driver, gp3 vs io2 volumes, EBS snapshots, and topology-aware volume scheduling across availability zones
+- AWS GovCloud (US): partition differences (arn:aws-us-gov), service availability gaps vs commercial regions, FedRAMP High and ITAR context, and account access requirements
+- S3 as a backup target from Kubernetes, including IAM Roles for Service Accounts (IRSA)
+
+#### Operator Engineering Practice
+- controller-runtime and kubebuilder conventions vs the internal operator framework: status conditions, finalizers, owner references, and requeue strategy
+- Testing operators: envtest, fake clients, and end-to-end tests against kind clusters
+- Open source operator contribution workflow: kube-arangodb is public on GitHub (see Open Source Contribution Workflow above)
+
 ### Other
 - Web scraping (Selenium, etc)
